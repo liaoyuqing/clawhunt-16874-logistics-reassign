@@ -1,0 +1,9 @@
+M01_no_release_old: KILLED by ['test_02_happy_path_reassign_updates_order_capacity_and_outbox', 'test_04_idempotent_replay_and_mismatch', 'test_05_stale_version_conflict', 'test_06_reassign_limit', 'test_07_feature_off_does_not_rollback_existing_assignment', 'test_10_concurrent_reassign_single_winner', 'test_16_unknown_order_and_reassign_flow_after_cancel_reassign', 'test_17_idempotency_mismatch_for_each_request_field', 'test_21_replay_still_works_after_feature_disabled']
+M02_duplicate_charge: KILLED by ['test_02_happy_path_reassign_updates_order_capacity_and_outbox', 'test_04_idempotent_replay_and_mismatch', 'test_06_reassign_limit', 'test_08_two_segment_billing_night_band', 'test_10_concurrent_reassign_single_winner', 'test_17_idempotency_mismatch_for_each_request_field', 'test_18_response_contains_new_segment_and_closed_segments', 'test_21_replay_still_works_after_feature_disabled']
+M03_no_version_check: KILLED by ['test_05_stale_version_conflict', 'test_10_concurrent_reassign_single_winner']
+M04_cancel_orphan: KILLED by ['test_11_reassign_cancel_race_no_orphan', 'test_14_cancel_cleans_up_and_blocks_reassign', 'test_16_unknown_order_and_reassign_flow_after_cancel_reassign']
+M05_notify_twice: KILLED by ['test_03_audit_and_notifications_after_outbox', 'test_09_outbox_replay_1000_times_exactly_once']
+M06_reset_sla: KILLED by ['test_02_happy_path_reassign_updates_order_capacity_and_outbox']
+M07_no_limit: KILLED by ['test_06_reassign_limit']
+M08_no_audit: KILLED by ['test_03_audit_and_notifications_after_outbox', 'test_07_feature_off_does_not_rollback_existing_assignment', 'test_09_outbox_replay_1000_times_exactly_once', 'test_20_outbox_limit_and_id_order']
+{"total": 8, "killed": 8, "survived": 0, "all_killed": true}

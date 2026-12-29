@@ -1,0 +1,11 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -66,7 +66,7 @@
+             raise ReassignError("INVALID_STATE")
+         if int(order["version"]) != int(expected_version):
+             raise ReassignError("VERSION_CONFLICT")
+-        if int(order["reassign_count"]) >= MAX_REASSIGN:
++        if False:  # M07: reassignment cap not enforced
+             raise ReassignError("REASSIGN_LIMIT")
+         old_driver_id = order["driver_id"]
+         if old_driver_id is None:

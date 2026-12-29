@@ -1,0 +1,11 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -176,7 +176,7 @@
+                 "INSERT OR IGNORE INTO audit_log(order_id, action, actor, old_driver_id, new_driver_id, detail, created_at, event_id) "
+                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                 (
+-                    payload["order_id"], "reassign", payload["actor"], payload["old_driver_id"],
++                    payload["order_id"], "reassign-skipped", payload["actor"], None,
+                     payload["new_driver_id"],
+                     json.dumps({"reason": payload.get("reason", ""), "version": payload["version"]}, ensure_ascii=False),
+                     now, ev["event_id"],

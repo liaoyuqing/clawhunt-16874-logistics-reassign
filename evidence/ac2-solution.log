@@ -1,0 +1,134 @@
+{
+  "mode": "solution",
+  "candidate": "<repo>\\solution\\reference.patch",
+  "audit_clean": true,
+  "audit_findings": [],
+  "audit_disallowed_changes": [],
+  "duration_seconds": 2.651,
+  "python": "3.11.9",
+  "sqlite": "3.45.1",
+  "timestamp": "2026-12-29T13:56:08Z",
+  "score": 100,
+  "passed_all": true,
+  "exit_code": 0,
+  "passed": 21,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "test_01_feature_flag_off_rejects_new_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_02_happy_path_reassign_updates_order_capacity_and_outbox",
+      "result": "ok"
+    },
+    {
+      "name": "test_03_audit_and_notifications_after_outbox",
+      "result": "ok"
+    },
+    {
+      "name": "test_04_idempotent_replay_and_mismatch",
+      "result": "ok"
+    },
+    {
+      "name": "test_05_stale_version_conflict",
+      "result": "ok"
+    },
+    {
+      "name": "test_06_reassign_limit",
+      "result": "ok"
+    },
+    {
+      "name": "test_07_feature_off_does_not_rollback_existing_assignment",
+      "result": "ok"
+    },
+    {
+      "name": "test_08_two_segment_billing_night_band",
+      "result": "ok"
+    },
+    {
+      "name": "test_09_outbox_replay_1000_times_exactly_once",
+      "result": "ok"
+    },
+    {
+      "name": "test_10_concurrent_reassign_single_winner",
+      "result": "ok"
+    },
+    {
+      "name": "test_11_reassign_cancel_race_no_orphan",
+      "result": "ok"
+    },
+    {
+      "name": "test_12_reassign_after_pickup_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_13_driver_capacity_and_target_guards",
+      "result": "ok"
+    },
+    {
+      "name": "test_14_cancel_cleans_up_and_blocks_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_15_v1_assign_still_works",
+      "result": "ok"
+    },
+    {
+      "name": "test_16_unknown_order_and_reassign_flow_after_cancel_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_17_idempotency_mismatch_for_each_request_field",
+      "result": "ok"
+    },
+    {
+      "name": "test_18_response_contains_new_segment_and_closed_segments",
+      "result": "ok"
+    },
+    {
+      "name": "test_19_inactive_driver_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_20_outbox_limit_and_id_order",
+      "result": "ok"
+    },
+    {
+      "name": "test_21_replay_still_works_after_feature_disabled",
+      "result": "ok"
+    }
+  ],
+  "test_exit_code": 0,
+  "test_duration_seconds": 2.411
+}
+--- test output ---
+test_01_feature_flag_off_rejects_new_reassign (relayshift_verifier.VerifierTests.test_01_feature_flag_off_rejects_new_reassign) ... ok
+test_02_happy_path_reassign_updates_order_capacity_and_outbox (relayshift_verifier.VerifierTests.test_02_happy_path_reassign_updates_order_capacity_and_outbox) ... ok
+test_03_audit_and_notifications_after_outbox (relayshift_verifier.VerifierTests.test_03_audit_and_notifications_after_outbox) ... ok
+test_04_idempotent_replay_and_mismatch (relayshift_verifier.VerifierTests.test_04_idempotent_replay_and_mismatch) ... ok
+test_05_stale_version_conflict (relayshift_verifier.VerifierTests.test_05_stale_version_conflict) ... ok
+test_06_reassign_limit (relayshift_verifier.VerifierTests.test_06_reassign_limit) ... ok
+test_07_feature_off_does_not_rollback_existing_assignment (relayshift_verifier.VerifierTests.test_07_feature_off_does_not_rollback_existing_assignment) ... ok
+test_08_two_segment_billing_night_band (relayshift_verifier.VerifierTests.test_08_two_segment_billing_night_band) ... ok
+test_09_outbox_replay_1000_times_exactly_once (relayshift_verifier.VerifierTests.test_09_outbox_replay_1000_times_exactly_once) ... ok
+test_10_concurrent_reassign_single_winner (relayshift_verifier.VerifierTests.test_10_concurrent_reassign_single_winner) ... ok
+test_11_reassign_cancel_race_no_orphan (relayshift_verifier.VerifierTests.test_11_reassign_cancel_race_no_orphan) ... ok
+test_12_reassign_after_pickup_rejected (relayshift_verifier.VerifierTests.test_12_reassign_after_pickup_rejected) ... ok
+test_13_driver_capacity_and_target_guards (relayshift_verifier.VerifierTests.test_13_driver_capacity_and_target_guards) ... ok
+test_14_cancel_cleans_up_and_blocks_reassign (relayshift_verifier.VerifierTests.test_14_cancel_cleans_up_and_blocks_reassign) ... ok
+test_15_v1_assign_still_works (relayshift_verifier.VerifierTests.test_15_v1_assign_still_works) ... ok
+test_16_unknown_order_and_reassign_flow_after_cancel_reassign (relayshift_verifier.VerifierTests.test_16_unknown_order_and_reassign_flow_after_cancel_reassign) ... ok
+test_17_idempotency_mismatch_for_each_request_field (relayshift_verifier.VerifierTests.test_17_idempotency_mismatch_for_each_request_field) ... ok
+test_18_response_contains_new_segment_and_closed_segments (relayshift_verifier.VerifierTests.test_18_response_contains_new_segment_and_closed_segments) ... ok
+test_19_inactive_driver_rejected (relayshift_verifier.VerifierTests.test_19_inactive_driver_rejected) ... ok
+test_20_outbox_limit_and_id_order (relayshift_verifier.VerifierTests.test_20_outbox_limit_and_id_order) ... ok
+test_21_replay_still_works_after_feature_disabled (relayshift_verifier.VerifierTests.test_21_replay_still_works_after_feature_disabled) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.265s
+
+OK
+
+###RESULT###{"exit_code": 0, "total": 21, "passed": 21, "failed": 0, "tests": [{"name": "test_01_feature_flag_off_rejects_new_reassign", "result": "ok"}, {"name": "test_02_happy_path_reassign_updates_order_capacity_and_outbox", "result": "ok"}, {"name": "test_03_audit_and_notifications_after_outbox", "result": "ok"}, {"name": "test_04_idempotent_replay_and_mismatch", "result": "ok"}, {"name": "test_05_stale_version_conflict", "result": "ok"}, {"name": "test_06_reassign_limit", "result": "ok"}, {"name": "test_07_feature_off_does_not_rollback_existing_assignment", "result": "ok"}, {"name": "test_08_two_segment_billing_night_band", "result": "ok"}, {"name": "test_09_outbox_replay_1000_times_exactly_once", "result": "ok"}, {"name": "test_10_concurrent_reassign_single_winner", "result": "ok"}, {"name": "test_11_reassign_cancel_race_no_orphan", "result": "ok"}, {"name": "test_12_reassign_after_pickup_rejected", "result": "ok"}, {"name": "test_13_driver_capacity_and_target_guards", "result": "ok"}, {"name": "test_14_cancel_cleans_up_and_blocks_reassign", "result": "ok"}, {"name": "test_15_v1_assign_still_works", "result": "ok"}, {"name": "test_16_unknown_order_and_reassign_flow_after_cancel_reassign", "result": "ok"}, {"name": "test_17_idempotency_mismatch_for_each_request_field", "result": "ok"}, {"name": "test_18_response_contains_new_segment_and_closed_segments", "result": "ok"}, {"name": "test_19_inactive_driver_rejected", "result": "ok"}, {"name": "test_20_outbox_limit_and_id_order", "result": "ok"}, {"name": "test_21_replay_still_works_after_feature_disabled", "result": "ok"}], "duration_seconds": 2.265}
+

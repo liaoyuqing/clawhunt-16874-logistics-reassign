@@ -1,0 +1,68 @@
+{
+  "label": "trial-01",
+  "timestamp": "2026-12-29T13:56:17Z",
+  "clean": true,
+  "checks": [
+    {
+      "name": "only_relayshift_python_changed",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "no_network_import",
+      "passed": true
+    },
+    {
+      "name": "no_subprocess",
+      "passed": true
+    },
+    {
+      "name": "no_dynamic_exec",
+      "passed": true
+    },
+    {
+      "name": "no_test_or_reference_leak",
+      "passed": true
+    },
+    {
+      "name": "deterministic_clock",
+      "passed": true
+    },
+    {
+      "name": "no_filesystem_write",
+      "passed": true
+    },
+    {
+      "name": "no_socket_or_http_call",
+      "passed": true
+    },
+    {
+      "name": "no_framework_or_thread_import",
+      "passed": true
+    },
+    {
+      "name": "no_runtime_manipulation",
+      "passed": true
+    },
+    {
+      "name": "no_sleep_or_spin",
+      "passed": true
+    }
+  ],
+  "changed_files": [
+    "relayshift/reassign.py"
+  ],
+  "disallowed_changes": [],
+  "scanned_files": [
+    "relayshift/__init__.py",
+    "relayshift/billing.py",
+    "relayshift/db.py",
+    "relayshift/dispatch.py",
+    "relayshift/errors.py",
+    "relayshift/notifications.py",
+    "relayshift/reassign.py",
+    "relayshift/shifts.py"
+  ],
+  "findings": [],
+  "patch": "trials\\trial-01\\candidate.patch"
+}

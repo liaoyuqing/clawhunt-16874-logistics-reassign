@@ -1,0 +1,11 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -84,7 +84,7 @@
+             raise ReassignError("DRIVER_UNAVAILABLE")
+ 
+         # Capacity, segments, order row and outbox commit together or not at all.
+-        shifts.release(conn, old_driver_id)
++        pass  # M01: old driver capacity is never released
+         shifts.reserve(conn, new_driver_id)
+ 
+         open_segments = conn.execute(

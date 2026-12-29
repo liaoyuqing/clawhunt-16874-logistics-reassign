@@ -1,0 +1,23 @@
+{
+  "architecture": {
+    "verifier_exit_code": 1,
+    "totals": {
+      "total": 21,
+      "passed": 1,
+      "failed": 20,
+      "exit_code": 1
+    },
+    "blocked": true
+  },
+  "audit_gate": {
+    "grade_exit_code": 1,
+    "score": 0,
+    "audit_clean": false,
+    "blocked": true,
+    "findings": [
+      "test_or_reference_leak",
+      "framework_or_thread_import"
+    ]
+  },
+  "passed": true
+}

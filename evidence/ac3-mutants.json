@@ -1,0 +1,152 @@
+{
+  "started_at": "2026-12-29T13:57:16Z",
+  "total": 8,
+  "killed": 8,
+  "mutants": [
+    {
+      "id": "M01_no_release_old",
+      "name": "old driver capacity is never released",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 12,
+      "tests_failed": 9,
+      "killed_by": [
+        "test_02_happy_path_reassign_updates_order_capacity_and_outbox",
+        "test_04_idempotent_replay_and_mismatch",
+        "test_05_stale_version_conflict",
+        "test_06_reassign_limit",
+        "test_07_feature_off_does_not_rollback_existing_assignment",
+        "test_10_concurrent_reassign_single_winner",
+        "test_16_unknown_order_and_reassign_flow_after_cancel_reassign",
+        "test_17_idempotency_mismatch_for_each_request_field",
+        "test_21_replay_still_works_after_feature_disabled"
+      ],
+      "duration_seconds": 2.623,
+      "patch": "mutants/M01_no_release_old.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M02_duplicate_charge",
+      "name": "old segment is charged twice on reassignment",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 13,
+      "tests_failed": 8,
+      "killed_by": [
+        "test_02_happy_path_reassign_updates_order_capacity_and_outbox",
+        "test_04_idempotent_replay_and_mismatch",
+        "test_06_reassign_limit",
+        "test_08_two_segment_billing_night_band",
+        "test_10_concurrent_reassign_single_winner",
+        "test_17_idempotency_mismatch_for_each_request_field",
+        "test_18_response_contains_new_segment_and_closed_segments",
+        "test_21_replay_still_works_after_feature_disabled"
+      ],
+      "duration_seconds": 1.895,
+      "patch": "mutants/M02_duplicate_charge.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M03_no_version_check",
+      "name": "optimistic version check removed so two concurrent reassigns both succeed",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 19,
+      "tests_failed": 2,
+      "killed_by": [
+        "test_05_stale_version_conflict",
+        "test_10_concurrent_reassign_single_winner"
+      ],
+      "duration_seconds": 4.858,
+      "patch": "mutants/M03_no_version_check.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M04_cancel_orphan",
+      "name": "cancel leaves the driver attached to a cancelled order",
+      "file": "relayshift/dispatch.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 18,
+      "tests_failed": 3,
+      "killed_by": [
+        "test_11_reassign_cancel_race_no_orphan",
+        "test_14_cancel_cleans_up_and_blocks_reassign",
+        "test_16_unknown_order_and_reassign_flow_after_cancel_reassign"
+      ],
+      "duration_seconds": 8.57,
+      "patch": "mutants/M04_cancel_orphan.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M05_notify_twice",
+      "name": "outbox consumer dedupe keys include wall-clock processing time so replays duplicate notifications",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 19,
+      "tests_failed": 2,
+      "killed_by": [
+        "test_03_audit_and_notifications_after_outbox",
+        "test_09_outbox_replay_1000_times_exactly_once"
+      ],
+      "duration_seconds": 6.29,
+      "patch": "mutants/M05_notify_twice.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M06_reset_sla",
+      "name": "reassignment resets sla_first_assigned_at to the reassignment time",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 20,
+      "tests_failed": 1,
+      "killed_by": [
+        "test_02_happy_path_reassign_updates_order_capacity_and_outbox"
+      ],
+      "duration_seconds": 6.975,
+      "patch": "mutants/M06_reset_sla.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M07_no_limit",
+      "name": "reassignment cap is not enforced",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 20,
+      "tests_failed": 1,
+      "killed_by": [
+        "test_06_reassign_limit"
+      ],
+      "duration_seconds": 38.651,
+      "patch": "mutants/M07_no_limit.patch",
+      "patch_replays": false
+    },
+    {
+      "id": "M08_no_audit",
+      "name": "audit consumer drops the reassignment action and old driver",
+      "file": "relayshift/reassign.py",
+      "killed": true,
+      "score": 0,
+      "tests_passed": 17,
+      "tests_failed": 4,
+      "killed_by": [
+        "test_03_audit_and_notifications_after_outbox",
+        "test_07_feature_off_does_not_rollback_existing_assignment",
+        "test_09_outbox_replay_1000_times_exactly_once",
+        "test_20_outbox_limit_and_id_order"
+      ],
+      "duration_seconds": 9.945,
+      "patch": "mutants/M08_no_audit.patch",
+      "patch_replays": false
+    }
+  ],
+  "survived": 0,
+  "all_killed": true,
+  "finished_at": "2026-12-29T13:58:37Z"
+}

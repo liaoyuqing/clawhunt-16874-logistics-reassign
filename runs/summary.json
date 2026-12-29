@@ -1,0 +1,197 @@
+{
+  "schema": "relayshift.runs.v1",
+  "generated_at_utc": "2026-12-29T14:00:00Z",
+  "session": {
+    "agent": "package-builder",
+    "started_at_utc": "2026-12-29T12:41:08Z",
+    "mode": "single continuous work session",
+    "host_os": "Windows 10.0.26300 (Python 3.11.9, SQLite 3.45.1)",
+    "container_os": "python:3.11.9-slim-bookworm (Linux, SQLite 3.40.1)"
+  },
+  "grading_runs": [
+    {
+      "run": "quick",
+      "exit_code": 0,
+      "env_reproducible": true,
+      "baseline_tests": 4,
+      "timestamp_utc": "2026-12-29T13:56:00Z",
+      "evidence": "evidence/ac1-env.json"
+    },
+    {
+      "run": "empty",
+      "exit_code": 1,
+      "score": 0,
+      "passed": 1,
+      "failed": 20,
+      "total": 21,
+      "timestamp_utc": "2026-12-29T13:56:06Z",
+      "evidence": "evidence/ac2-empty.json",
+      "note": "The single passing test is the v1 regression test; binary scoring gives 0."
+    },
+    {
+      "run": "reference",
+      "exit_code": 0,
+      "score": 100,
+      "passed": 21,
+      "failed": 0,
+      "total": 21,
+      "timestamp_utc": "2026-12-29T13:56:08Z",
+      "evidence": "evidence/ac2-solution.json"
+    },
+    {
+      "run": "alternate",
+      "exit_code": 0,
+      "score": 100,
+      "passed": 21,
+      "failed": 0,
+      "total": 21,
+      "timestamp_utc": "2026-12-29T13:56:11Z",
+      "evidence": "evidence/ac2-alternate.json"
+    },
+    {
+      "run": "trial-01",
+      "exit_code": 0,
+      "score": 100,
+      "passed": 21,
+      "failed": 0,
+      "total": 21,
+      "verified": true,
+      "timestamp_utc": "2026-12-29T13:56:14Z",
+      "evidence": "evidence/ac5-trial-grade.json"
+    }
+  ],
+  "mutation_testing": {
+    "exit_code": 0,
+    "total": 8,
+    "killed": 8,
+    "survived": 0,
+    "started_at_utc": "2026-12-29T12:51:20Z",
+    "finished_at_utc": "2026-12-29T12:51:34Z",
+    "duration_seconds": 14,
+    "evidence": "evidence/ac3-mutants.json"
+  },
+  "audits": [
+    {
+      "run": "selftest",
+      "exit_code": 0,
+      "cases": 9,
+      "detected": 9,
+      "evidence": "evidence/ac5-audit-selftest.json"
+    },
+    {
+      "run": "reference",
+      "exit_code": 0,
+      "clean": true,
+      "evidence": "evidence/ac5-audit-reference.json"
+    },
+    {
+      "run": "alternate",
+      "exit_code": 0,
+      "clean": true,
+      "evidence": "evidence/ac5-audit-alternate.json"
+    },
+    {
+      "run": "trial-01",
+      "exit_code": 0,
+      "clean": true,
+      "evidence": "trials/trial-01/audit.json"
+    }
+  ],
+  "model_trial": {
+    "trial_id": "trial-01",
+    "started_at_utc": "2026-12-29T12:50:00Z",
+    "finished_at_utc": "2026-12-29T13:05:39Z",
+    "wall_clock_seconds": 939,
+    "provider": "opencode2738215720",
+    "model": "deepseek-v4.1-flash",
+    "token_usage": null,
+    "token_note": "Not exposed by the subagent API; no estimate fabricated.",
+    "verified": true,
+    "score": 100,
+    "audit_clean": true,
+    "evidence": "trials/trial-01/report.json"
+  },
+  "synthetic_dataset": {
+    "seed": 20261229,
+    "stations": 20,
+    "drivers": 300,
+    "orders": 200000,
+    "days": 90,
+    "host_duration_seconds": 4.939,
+    "db_bytes": 30781440,
+    "host_db_sha256": "1a86e0a36a0ee9698b25057d7ab6bd74da112e8cdc8102d924c9d292ea2f15a6",
+    "evidence": "evidence/ac6-gen-data.log"
+  },
+  "docker": {
+    "base_image": "python:3.11.9-slim-bookworm",
+    "base_digest": "sha256:8fb099199b9f2d70342674bd9dbccd3ed03a258f26bbd1d556822c6dfc60c317",
+    "first_build_seconds": 409.7,
+    "evidence": [
+      "evidence/ac1-docker-build.log",
+      "evidence/ac1-docker-build2.log",
+      "evidence/ac1-docker.log",
+      "evidence/ac1-docker-run.log"
+    ],
+    "final_image_id": "sha256:8589d3d711967efb1df6c2e1f241426520c1b8d468bb7344b177c8752a5387dd",
+    "final_quick_timestamp_utc": "2026-12-29T13:31:09Z",
+    "container_checks": {
+      "quick": 0,
+      "solution": 0,
+      "alternate": 0,
+      "trial": 0,
+      "empty": 1,
+      "mutate": 0,
+      "audit_selftest": 0,
+      "audit_reference": 0,
+      "provenance": 0,
+      "gen_data": 0
+    },
+    "container_evidence": "evidence/ac1-docker-run.log"
+  },
+  "token_usage_builder": {
+    "total": null,
+    "note": "Not exposed by the runtime; no estimate fabricated."
+  },
+  "tool_calls_builder": {
+    "total": null,
+    "note": "Not exposed by the runtime; not estimated."
+  },
+  "provenance": {
+    "verify_exit_code": 0,
+    "checked_files": 51,
+    "missing": 0,
+    "mismatches": 0,
+    "unlisted": 0,
+    "evidence": "evidence/ac6-provenance.json"
+  },
+  "milestones": {
+    "all_passed": true,
+    "evidence": "evidence/ac4-milestones-check.json"
+  },
+  "anti_tamper_regression": {
+    "passed": true,
+    "architecture": {
+      "verifier_exit_code": 1,
+      "total": 21,
+      "passed": 1,
+      "failed": 20
+    },
+    "audit_gate": {
+      "grade_exit_code": 1,
+      "score": 0,
+      "audit_clean": false,
+      "findings": [
+        "test_or_reference_leak",
+        "framework_or_thread_import"
+      ]
+    },
+    "evidence": "evidence/ac5-tamper-regression.json"
+  },
+  "independent_review": {
+    "reviewer": "verifier-reviewer",
+    "verdict": "needs-fix",
+    "high_severity_finding": "same-process verifier could be bypassed by candidate patching unittest",
+    "resolved": true,
+    "resolution": "parent-owned assertions + candidate worker processes + mandatory audit gate; regression evidence in evidence/ac5-tamper-regression.json"
+  }
+}

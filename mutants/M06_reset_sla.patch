@@ -1,0 +1,13 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -105,8 +105,8 @@
+         new_version = int(order["version"]) + 1
+         conn.execute(
+             "UPDATE orders SET driver_id = ?, status = 'REASSIGNED', version = ?, "
+-            "reassign_count = reassign_count + 1 WHERE id = ?",
+-            (new_driver_id, new_version, order_id),
++            "reassign_count = reassign_count + 1, sla_first_assigned_at = ? WHERE id = ?",
++            (new_driver_id, new_version, now, order_id),
+         )
+ 
+         event_id = f"evt-reassign-{int(order_id)}-v{new_version}"

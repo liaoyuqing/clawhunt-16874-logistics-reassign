@@ -1,0 +1,12 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -64,8 +64,7 @@
+             raise ReassignError("INVALID_STATE")
+         if billing.parse_ts(now) >= billing.parse_ts(order["pickup_at"]):
+             raise ReassignError("INVALID_STATE")
+-        if int(order["version"]) != int(expected_version):
+-            raise ReassignError("VERSION_CONFLICT")
++        # M03: optimistic version check removed
+         if int(order["reassign_count"]) >= MAX_REASSIGN:
+             raise ReassignError("REASSIGN_LIMIT")
+         old_driver_id = order["driver_id"]

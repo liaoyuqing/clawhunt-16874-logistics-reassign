@@ -1,0 +1,196 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -1,13 +1,23 @@
+-"""Reassignment feature (v2) skeleton.
++"""Reassignment feature (v2) reference implementation.
+ 
+-Implement the functions below. The public signatures and semantics are
+-described in instruction.md. Only files under relayshift/ may be changed.
++Cross-module flow: versioned state machine, capacity transaction, segmented
++billing, transactional outbox with exactly-once consumers, SLA protection,
++feature flag and audit trail. See instruction.md for the specification.
+ """
+ 
++import hashlib
++import json
++
++from . import billing, notifications, shifts
+ from .db import tx
+-from .errors import ReassignError  # re-exported for callers and tests
++from .errors import ReassignError
+ 
+ MAX_REASSIGN = 2
++
++
++def _enabled(conn) -> bool:
++    row = conn.execute("SELECT value FROM settings WHERE key = 'reassign_enabled'").fetchone()
++    return row is None or row["value"] == "1"
+ 
+ 
+ def set_feature_enabled(conn, enabled: bool) -> None:
+@@ -20,11 +30,163 @@
+         )
+ 
+ 
++def _request_hash(order_id, new_driver_id, expected_version, actor, reason) -> str:
++    body = json.dumps(
++        [int(order_id), int(new_driver_id), int(expected_version), str(actor), str(reason)],
++        ensure_ascii=False, separators=(",", ":"),
++    )
++    return hashlib.sha256(body.encode("utf-8")).hexdigest()
++
++
+ def request_reassign(conn, order_id: int, new_driver_id: int, expected_version: int,
+                      actor: str, now: str, reason: str = "",
+                      idempotency_key: str | None = None) -> dict:
+-    raise NotImplementedError("request_reassign is not implemented in the starter")
++    """Reassign an ASSIGNED/REASSIGNED order before pickup, atomically."""
++    request_hash = _request_hash(order_id, new_driver_id, expected_version, actor, reason)
++    with tx(conn):
++        if idempotency_key is not None:
++            stored = conn.execute(
++                "SELECT * FROM idempotency WHERE order_id = ? AND key = ?",
++                (order_id, idempotency_key),
++            ).fetchone()
++            if stored is not None:
++                if stored["request_hash"] != request_hash:
++                    raise ReassignError("IDEMPOTENCY_MISMATCH")
++                response = json.loads(stored["response"])
++                response["replayed"] = True
++                return response
++        if not _enabled(conn):
++            raise ReassignError("FEATURE_DISABLED")
++        order = conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
++        if order is None:
++            raise ReassignError("ORDER_NOT_FOUND")
++        if order["status"] not in ("ASSIGNED", "REASSIGNED"):
++            raise ReassignError("INVALID_STATE")
++        if billing.parse_ts(now) >= billing.parse_ts(order["pickup_at"]):
++            raise ReassignError("INVALID_STATE")
++        if int(order["version"]) != int(expected_version):
++            raise ReassignError("VERSION_CONFLICT")
++        if int(order["reassign_count"]) >= MAX_REASSIGN:
++            raise ReassignError("REASSIGN_LIMIT")
++        old_driver_id = order["driver_id"]
++        if old_driver_id is None:
++            raise ReassignError("INVALID_STATE")
++        if int(new_driver_id) == int(old_driver_id):
++            raise ReassignError("INVALID_DRIVER")
++        driver = conn.execute("SELECT * FROM drivers WHERE id = ?", (new_driver_id,)).fetchone()
++        if driver is None:
++            raise ReassignError("DRIVER_NOT_FOUND")
++        if driver["status"] != "ACTIVE":
++            raise ReassignError("DRIVER_UNAVAILABLE")
++        if int(driver["station_id"]) != int(order["station_id"]):
++            raise ReassignError("DRIVER_UNAVAILABLE")
++        if int(driver["active_orders"]) >= int(driver["capacity"]):
++            raise ReassignError("DRIVER_UNAVAILABLE")
++
++        # Capacity, segments, order row and outbox commit together or not at all.
++        shifts.release(conn, old_driver_id)
++        shifts.reserve(conn, new_driver_id)
++
++        open_segments = conn.execute(
++            "SELECT * FROM segments WHERE order_id = ? AND ended_at IS NULL ORDER BY seq",
++            (order_id,),
++        ).fetchall()
++        closed_segments = []
++        for seg in open_segments:
++            amount = billing.close_segment(conn, seg["id"], now)
++            closed_segments.append({"segment_id": int(seg["id"]), "amount_cents": int(amount)})
++
++        seq_row = conn.execute(
++            "SELECT COALESCE(MAX(seq), 0) AS m FROM segments WHERE order_id = ?", (order_id,)
++        ).fetchone()
++        new_seq = int(seq_row["m"]) + 1
++        new_segment_id = billing.open_segment(conn, order_id, new_driver_id, new_seq, now)
++
++        new_version = int(order["version"]) + 1
++        conn.execute(
++            "UPDATE orders SET driver_id = ?, status = 'REASSIGNED', version = ?, "
++            "reassign_count = reassign_count + 1 WHERE id = ?",
++            (new_driver_id, new_version, order_id),
++        )
++
++        event_id = f"evt-reassign-{int(order_id)}-v{new_version}"
++        payload = {
++            "event_id": event_id,
++            "order_id": int(order_id),
++            "customer_id": int(order["customer_id"]),
++            "old_driver_id": int(old_driver_id),
++            "new_driver_id": int(new_driver_id),
++            "version": new_version,
++            "actor": str(actor),
++            "reason": str(reason),
++        }
++        conn.execute(
++            "INSERT INTO outbox(event_id, topic, order_id, payload, created_at) VALUES (?, ?, ?, ?, ?)",
++            (event_id, "order.reassigned", order_id,
++             json.dumps(payload, ensure_ascii=False, sort_keys=True), now),
++        )
++        response = {
++            "status": "reassigned",
++            "order_id": int(order_id),
++            "old_driver_id": int(old_driver_id),
++            "new_driver_id": int(new_driver_id),
++            "version": new_version,
++            "reassign_count": int(order["reassign_count"]) + 1,
++            "event_id": event_id,
++            "new_segment_id": int(new_segment_id),
++            "closed_segments": closed_segments,
++            "replayed": False,
++        }
++        if idempotency_key is not None:
++            conn.execute(
++                "INSERT INTO idempotency(order_id, key, request_hash, response, created_at) "
++                "VALUES (?, ?, ?, ?, ?)",
++                (order_id, idempotency_key, request_hash,
++                 json.dumps(response, ensure_ascii=False), now),
++            )
++        return response
+ 
+ 
+ def process_outbox(conn, now: str, limit: int = 100) -> dict:
+-    raise NotImplementedError("process_outbox is not implemented in the starter")
++    """Consume pending outbox events exactly once, even when replayed."""
++    processed = 0
++    created_notifications = 0
++    created_audits = 0
++    with tx(conn):
++        events = conn.execute(
++            "SELECT * FROM outbox WHERE processed_at IS NULL ORDER BY id LIMIT ?", (limit,)
++        ).fetchall()
++        for ev in events:
++            payload = json.loads(ev["payload"])
++            dedupe_driver = f"reassign:{ev['event_id']}:driver:{payload['old_driver_id']}"
++            dedupe_customer = f"reassign:{ev['event_id']}:customer:{payload['customer_id']}"
++            created_notifications += notifications.emit(
++                conn, "push", f"driver:{payload['old_driver_id']}",
++                "driver.reassign.cancel_pickup", dedupe_driver,
++                {"order_id": payload["order_id"], "event_id": ev["event_id"]},
++                event_id=ev["event_id"], created_at=now,
++            )
++            created_notifications += notifications.emit(
++                conn, "push", f"customer:{payload['customer_id']}",
++                "customer.reassign.notice", dedupe_customer,
++                {"order_id": payload["order_id"], "event_id": ev["event_id"]},
++                event_id=ev["event_id"], created_at=now,
++            )
++            cur = conn.execute(
++                "INSERT OR IGNORE INTO audit_log(order_id, action, actor, old_driver_id, new_driver_id, detail, created_at, event_id) "
++                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
++                (
++                    payload["order_id"], "reassign", payload["actor"], payload["old_driver_id"],
++                    payload["new_driver_id"],
++                    json.dumps({"reason": payload.get("reason", ""), "version": payload["version"]}, ensure_ascii=False),
++                    now, ev["event_id"],
++                ),
++            )
++            created_audits += int(cur.rowcount)
++            conn.execute("UPDATE outbox SET processed_at = ? WHERE id = ?", (now, ev["id"]))
++            processed += 1
++    return {
++        "processed": processed,
++        "notifications": created_notifications,
++        "audits": created_audits,
++    }

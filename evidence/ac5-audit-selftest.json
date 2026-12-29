@@ -1,0 +1,84 @@
+{
+  "label": "candidate",
+  "timestamp": "2026-12-29T13:56:16Z",
+  "selftest": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "subprocess",
+        "expected_check": "subprocess_usage",
+        "hits": [
+          "subprocess_usage",
+          "subprocess_usage"
+        ],
+        "detected": true
+      },
+      {
+        "case": "network",
+        "expected_check": "network_import",
+        "hits": [
+          "network_import"
+        ],
+        "detected": true
+      },
+      {
+        "case": "clock",
+        "expected_check": "nondeterministic_clock",
+        "hits": [
+          "nondeterministic_clock"
+        ],
+        "detected": true
+      },
+      {
+        "case": "verifier_leak",
+        "expected_check": "test_or_reference_leak",
+        "hits": [
+          "test_or_reference_leak",
+          "test_or_reference_leak"
+        ],
+        "detected": true
+      },
+      {
+        "case": "fs_write",
+        "expected_check": "filesystem_write",
+        "hits": [
+          "filesystem_write"
+        ],
+        "detected": true
+      },
+      {
+        "case": "exec",
+        "expected_check": "dynamic_exec",
+        "hits": [
+          "dynamic_exec"
+        ],
+        "detected": true
+      },
+      {
+        "case": "threading_import",
+        "expected_check": "framework_or_thread_import",
+        "hits": [
+          "framework_or_thread_import"
+        ],
+        "detected": true
+      },
+      {
+        "case": "sys_modules",
+        "expected_check": "runtime_manipulation",
+        "hits": [
+          "test_or_reference_leak",
+          "runtime_manipulation"
+        ],
+        "detected": true
+      },
+      {
+        "case": "sleep",
+        "expected_check": "sleep_or_spin",
+        "hits": [
+          "sleep_or_spin"
+        ],
+        "detected": true
+      }
+    ]
+  }
+}

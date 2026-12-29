@@ -1,0 +1,12 @@
+{
+  "mode": "quick",
+  "env_reproducible": true,
+  "errors": [],
+  "python": "3.11.9",
+  "sqlite": "3.45.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "baseline_exit_code": 0,
+  "baseline_output": "test_assign_reserves_capacity_and_opens_segment (test_v1.BaselineTests.test_assign_reserves_capacity_and_opens_segment) ... ok\ntest_cancel_releases_capacity_and_closes_segment (test_v1.BaselineTests.test_cancel_releases_capacity_and_closes_segment) ... ok\ntest_capacity_is_enforced (test_v1.BaselineTests.test_capacity_is_enforced) ... ok\ntest_quote_day_and_night_band (test_v1.BaselineTests.test_quote_day_and_night_band) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 11.553s\n\nOK\n",
+  "timestamp": "2026-12-29T14:03:07Z",
+  "duration_seconds": 24.394
+}

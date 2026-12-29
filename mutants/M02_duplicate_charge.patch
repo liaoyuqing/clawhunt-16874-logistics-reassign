@@ -1,0 +1,13 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -100,7 +100,9 @@
+             "SELECT COALESCE(MAX(seq), 0) AS m FROM segments WHERE order_id = ?", (order_id,)
+         ).fetchone()
+         new_seq = int(seq_row["m"]) + 1
+-        new_segment_id = billing.open_segment(conn, order_id, new_driver_id, new_seq, now)
++        dup_id = billing.open_segment(conn, order_id, old_driver_id, new_seq, now)
++        billing.close_segment(conn, dup_id, now)
++        new_segment_id = billing.open_segment(conn, order_id, new_driver_id, new_seq + 1, now)
+ 
+         new_version = int(order["version"]) + 1
+         conn.execute(

@@ -1,0 +1,19 @@
+{
+  "seed": 20261229,
+  "stations": 20,
+  "drivers": 300,
+  "orders_requested": 200000,
+  "days": 90,
+  "counts": {
+    "drivers": 300,
+    "orders": 200000,
+    "segments": 200000,
+    "notifications": 0,
+    "audit_log": 0,
+    "outbox": 0
+  },
+  "db_bytes": 30781440,
+  "db_sha256": "1a86e0a36a0ee9698b25057d7ab6bd74da112e8cdc8102d924c9d292ea2f15a6",
+  "duration_seconds": 4.939,
+  "synthetic_only": true
+}

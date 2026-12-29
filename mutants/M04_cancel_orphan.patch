@@ -1,0 +1,11 @@
+--- a/relayshift/dispatch.py
++++ b/relayshift/dispatch.py
+@@ -64,7 +64,7 @@
+         for seg in open_segments:
+             billing.close_segment(conn, seg["id"], now)
+         conn.execute(
+-            "UPDATE orders SET status = 'CANCELLED', driver_id = NULL, version = version + 1 WHERE id = ?",
++            "UPDATE orders SET status = 'CANCELLED', version = version + 1 WHERE id = ?",
+             (order_id,),
+         )
+         notifications.emit(

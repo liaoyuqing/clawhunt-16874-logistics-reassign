@@ -1,0 +1,13 @@
+--- a/relayshift/reassign.py
++++ b/relayshift/reassign.py
+@@ -158,8 +158,8 @@
+         ).fetchall()
+         for ev in events:
+             payload = json.loads(ev["payload"])
+-            dedupe_driver = f"reassign:{ev['event_id']}:driver:{payload['old_driver_id']}"
+-            dedupe_customer = f"reassign:{ev['event_id']}:customer:{payload['customer_id']}"
++            dedupe_driver = f"reassign:{ev['event_id']}:driver:{payload['old_driver_id']}:{now}"
++            dedupe_customer = f"reassign:{ev['event_id']}:customer:{payload['customer_id']}:{now}"
+             created_notifications += notifications.emit(
+                 conn, "push", f"driver:{payload['old_driver_id']}",
+                 "driver.reassign.cancel_pickup", dedupe_driver,

@@ -1,0 +1,17 @@
+{
+  "frozen_at_utc": "2026-12-29T12:50:00Z",
+  "files": {
+    "instruction.md": "691c23e1cd008bcc9ec60bcd97c557044e5ca9074e14e6bf8b71241e04e6d9dd",
+    "starter/relayshift/reassign.py": "3d8ae0658ff10a6f3201093ea0461ae2ebcc37783f7f2532aefeedc35dafb9be",
+    "verifier/test_verifier.py": "9c0bade7ae3f252fef50fe6faf0033410f9aa3f1480e23ad92381f948ad5d3a0",
+    "starter/relayshift/__init__.py": "266e447f6ab861834e05700ef4bf0112d5e39cff3b3f6b9918e2e4e9b1337e0e",
+    "starter/relayshift/billing.py": "bab766833a3b271191d9680912340cb1a43ab85e2790446443e531ca30c7156c",
+    "starter/relayshift/db.py": "baf4134e9cadad852bc84a5442f0438db4c73ec2b1ac1e1e37cfa429ae34d09e",
+    "starter/relayshift/dispatch.py": "068de0e3390a9832968b4d659deea6419ec6ae81331d23ab672f95ab9756394e",
+    "starter/relayshift/errors.py": "bbe035df84c1ab7d44d7b3618fd67bd7f101301df6abfe5ff2e1f629b67dba26",
+    "starter/relayshift/notifications.py": "0ec968697b32692b9c1d807b1f95c5e8256675cf62d6ca036af9b279df906683",
+    "starter/relayshift/shifts.py": "6dac32444bdae62e7f7865224a8e7cfefe15698060b30a1b75116d70dbdd23eb",
+    "starter/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "starter/tests/test_v1.py": "bcec0a52bd578d225a1ebda1fc727bcee52f1ad33fd1b741e677c9123ec583c7"
+  }
+}

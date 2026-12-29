@@ -1,0 +1,444 @@
+{
+  "mode": "empty",
+  "candidate": "starter",
+  "audit_clean": true,
+  "audit_findings": [],
+  "audit_disallowed_changes": [],
+  "duration_seconds": 1.854,
+  "python": "3.11.9",
+  "sqlite": "3.45.1",
+  "timestamp": "2026-12-29T13:56:06Z",
+  "score": 0,
+  "passed_all": false,
+  "exit_code": 1,
+  "passed": 1,
+  "failed": 20,
+  "tests": [
+    {
+      "name": "test_01_feature_flag_off_rejects_new_reassign",
+      "result": "failed"
+    },
+    {
+      "name": "test_02_happy_path_reassign_updates_order_capacity_and_outbox",
+      "result": "failed"
+    },
+    {
+      "name": "test_03_audit_and_notifications_after_outbox",
+      "result": "failed"
+    },
+    {
+      "name": "test_04_idempotent_replay_and_mismatch",
+      "result": "failed"
+    },
+    {
+      "name": "test_05_stale_version_conflict",
+      "result": "failed"
+    },
+    {
+      "name": "test_06_reassign_limit",
+      "result": "failed"
+    },
+    {
+      "name": "test_07_feature_off_does_not_rollback_existing_assignment",
+      "result": "failed"
+    },
+    {
+      "name": "test_08_two_segment_billing_night_band",
+      "result": "failed"
+    },
+    {
+      "name": "test_09_outbox_replay_1000_times_exactly_once",
+      "result": "failed"
+    },
+    {
+      "name": "test_10_concurrent_reassign_single_winner",
+      "result": "failed"
+    },
+    {
+      "name": "test_11_reassign_cancel_race_no_orphan",
+      "result": "failed"
+    },
+    {
+      "name": "test_12_reassign_after_pickup_rejected",
+      "result": "failed"
+    },
+    {
+      "name": "test_13_driver_capacity_and_target_guards",
+      "result": "failed"
+    },
+    {
+      "name": "test_14_cancel_cleans_up_and_blocks_reassign",
+      "result": "failed"
+    },
+    {
+      "name": "test_15_v1_assign_still_works",
+      "result": "ok"
+    },
+    {
+      "name": "test_16_unknown_order_and_reassign_flow_after_cancel_reassign",
+      "result": "failed"
+    },
+    {
+      "name": "test_17_idempotency_mismatch_for_each_request_field",
+      "result": "failed"
+    },
+    {
+      "name": "test_18_response_contains_new_segment_and_closed_segments",
+      "result": "failed"
+    },
+    {
+      "name": "test_19_inactive_driver_rejected",
+      "result": "failed"
+    },
+    {
+      "name": "test_20_outbox_limit_and_id_order",
+      "result": "failed"
+    },
+    {
+      "name": "test_21_replay_still_works_after_feature_disabled",
+      "result": "failed"
+    }
+  ],
+  "test_exit_code": 1,
+  "test_duration_seconds": 1.682
+}
+--- test output ---
+test_01_feature_flag_off_rejects_new_reassign (relayshift_verifier.VerifierTests.test_01_feature_flag_off_rejects_new_reassign) ... ERROR
+test_02_happy_path_reassign_updates_order_capacity_and_outbox (relayshift_verifier.VerifierTests.test_02_happy_path_reassign_updates_order_capacity_and_outbox) ... ERROR
+test_03_audit_and_notifications_after_outbox (relayshift_verifier.VerifierTests.test_03_audit_and_notifications_after_outbox) ... ERROR
+test_04_idempotent_replay_and_mismatch (relayshift_verifier.VerifierTests.test_04_idempotent_replay_and_mismatch) ... ERROR
+test_05_stale_version_conflict (relayshift_verifier.VerifierTests.test_05_stale_version_conflict) ... ERROR
+test_06_reassign_limit (relayshift_verifier.VerifierTests.test_06_reassign_limit) ... ERROR
+test_07_feature_off_does_not_rollback_existing_assignment (relayshift_verifier.VerifierTests.test_07_feature_off_does_not_rollback_existing_assignment) ... ERROR
+test_08_two_segment_billing_night_band (relayshift_verifier.VerifierTests.test_08_two_segment_billing_night_band) ... ERROR
+test_09_outbox_replay_1000_times_exactly_once (relayshift_verifier.VerifierTests.test_09_outbox_replay_1000_times_exactly_once) ... ERROR
+test_10_concurrent_reassign_single_winner (relayshift_verifier.VerifierTests.test_10_concurrent_reassign_single_winner) ... FAIL
+test_11_reassign_cancel_race_no_orphan (relayshift_verifier.VerifierTests.test_11_reassign_cancel_race_no_orphan) ... FAIL
+test_12_reassign_after_pickup_rejected (relayshift_verifier.VerifierTests.test_12_reassign_after_pickup_rejected) ... ERROR
+test_13_driver_capacity_and_target_guards (relayshift_verifier.VerifierTests.test_13_driver_capacity_and_target_guards) ... ERROR
+test_14_cancel_cleans_up_and_blocks_reassign (relayshift_verifier.VerifierTests.test_14_cancel_cleans_up_and_blocks_reassign) ... ERROR
+test_15_v1_assign_still_works (relayshift_verifier.VerifierTests.test_15_v1_assign_still_works) ... ok
+test_16_unknown_order_and_reassign_flow_after_cancel_reassign (relayshift_verifier.VerifierTests.test_16_unknown_order_and_reassign_flow_after_cancel_reassign) ... ERROR
+test_17_idempotency_mismatch_for_each_request_field (relayshift_verifier.VerifierTests.test_17_idempotency_mismatch_for_each_request_field) ... ERROR
+test_18_response_contains_new_segment_and_closed_segments (relayshift_verifier.VerifierTests.test_18_response_contains_new_segment_and_closed_segments) ... ERROR
+test_19_inactive_driver_rejected (relayshift_verifier.VerifierTests.test_19_inactive_driver_rejected) ... ERROR
+test_20_outbox_limit_and_id_order (relayshift_verifier.VerifierTests.test_20_outbox_limit_and_id_order) ... ERROR
+test_21_replay_still_works_after_feature_disabled (relayshift_verifier.VerifierTests.test_21_replay_still_works_after_feature_disabled) ... ERROR
+
+======================================================================
+ERROR: test_01_feature_flag_off_rejects_new_reassign (relayshift_verifier.VerifierTests.test_01_feature_flag_off_rejects_new_reassign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 80, in test_01_feature_flag_off_rejects_new_reassign
+    reassign.request_reassign(conn, 100, 2, 1, "ops", T1, idempotency_key="k1")
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_02_happy_path_reassign_updates_order_capacity_and_outbox (relayshift_verifier.VerifierTests.test_02_happy_path_reassign_updates_order_capacity_and_outbox)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 91, in test_02_happy_path_reassign_updates_order_capacity_and_outbox
+    result = reassign.request_reassign(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_03_audit_and_notifications_after_outbox (relayshift_verifier.VerifierTests.test_03_audit_and_notifications_after_outbox)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 117, in test_03_audit_and_notifications_after_outbox
+    result = reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="breakdown")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_04_idempotent_replay_and_mismatch (relayshift_verifier.VerifierTests.test_04_idempotent_replay_and_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 145, in test_04_idempotent_replay_and_mismatch
+    first = reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="r", idempotency_key="same")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_05_stale_version_conflict (relayshift_verifier.VerifierTests.test_05_stale_version_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 165, in test_05_stale_version_conflict
+    reassign.request_reassign(conn, 100, 2, 0, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_06_reassign_limit (relayshift_verifier.VerifierTests.test_06_reassign_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 177, in test_06_reassign_limit
+    r1 = reassign.request_reassign(conn, 100, 2, 1, "ops", T1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_07_feature_off_does_not_rollback_existing_assignment (relayshift_verifier.VerifierTests.test_07_feature_off_does_not_rollback_existing_assignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 191, in test_07_feature_off_does_not_rollback_existing_assignment
+    reassign.request_reassign(conn, 100, 2, 1, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_08_two_segment_billing_night_band (relayshift_verifier.VerifierTests.test_08_two_segment_billing_night_band)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 220, in test_08_two_segment_billing_night_band
+    reassign.request_reassign(conn, 100, 2, 1, "ops", NIGHT)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_09_outbox_replay_1000_times_exactly_once (relayshift_verifier.VerifierTests.test_09_outbox_replay_1000_times_exactly_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 235, in test_09_outbox_replay_1000_times_exactly_once
+    result = reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="replay")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_12_reassign_after_pickup_rejected (relayshift_verifier.VerifierTests.test_12_reassign_after_pickup_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 371, in test_12_reassign_after_pickup_rejected
+    reassign.request_reassign(conn, 100, 2, 1, "ops", PICKUP)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_13_driver_capacity_and_target_guards (relayshift_verifier.VerifierTests.test_13_driver_capacity_and_target_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 388, in test_13_driver_capacity_and_target_guards
+    reassign.request_reassign(conn, 100, target, 1, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_14_cancel_cleans_up_and_blocks_reassign (relayshift_verifier.VerifierTests.test_14_cancel_cleans_up_and_blocks_reassign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 408, in test_14_cancel_cleans_up_and_blocks_reassign
+    reassign.request_reassign(conn, 100, 2, 2, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_16_unknown_order_and_reassign_flow_after_cancel_reassign (relayshift_verifier.VerifierTests.test_16_unknown_order_and_reassign_flow_after_cancel_reassign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 430, in test_16_unknown_order_and_reassign_flow_after_cancel_reassign
+    reassign.request_reassign(conn, 999, 2, 1, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_17_idempotency_mismatch_for_each_request_field (relayshift_verifier.VerifierTests.test_17_idempotency_mismatch_for_each_request_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 443, in test_17_idempotency_mismatch_for_each_request_field
+    reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="r", idempotency_key="same")
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_18_response_contains_new_segment_and_closed_segments (relayshift_verifier.VerifierTests.test_18_response_contains_new_segment_and_closed_segments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 464, in test_18_response_contains_new_segment_and_closed_segments
+    result = reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="fields")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_19_inactive_driver_rejected (relayshift_verifier.VerifierTests.test_19_inactive_driver_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 475, in test_19_inactive_driver_rejected
+    reassign.request_reassign(conn, 100, 5, 1, "ops", T1)
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_20_outbox_limit_and_id_order (relayshift_verifier.VerifierTests.test_20_outbox_limit_and_id_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 486, in test_20_outbox_limit_and_id_order
+    r1 = reassign.request_reassign(conn, 100, 3, 1, "ops", T1, reason="first")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+ERROR: test_21_replay_still_works_after_feature_disabled (relayshift_verifier.VerifierTests.test_21_replay_still_works_after_feature_disabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 504, in test_21_replay_still_works_after_feature_disabled
+    first = reassign.request_reassign(conn, 100, 2, 1, "ops", T1, reason="frozen", idempotency_key="frozen")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+
+======================================================================
+FAIL: test_10_concurrent_reassign_single_winner (relayshift_verifier.VerifierTests.test_10_concurrent_reassign_single_winner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 284, in test_10_concurrent_reassign_single_winner
+    self.assertEqual(len(oks), 1, results)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_11_reassign_cancel_race_no_orphan (relayshift_verifier.VerifierTests.test_11_reassign_cancel_race_no_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 344, in test_11_reassign_cancel_race_no_orphan
+    self.assertEqual(sorted(results.keys()), ["cancel", "reassign"])
+AssertionError: Lists differ: ['cancel'] != ['cancel', 'reassign']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'reassign'
+
+- ['cancel']
++ ['cancel', 'reassign']
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.489s
+
+FAILED (failures=2, errors=18)
+
+###RESULT###{"exit_code": 1, "total": 21, "passed": 1, "failed": 20, "tests": [{"name": "test_01_feature_flag_off_rejects_new_reassign", "result": "failed"}, {"name": "test_02_happy_path_reassign_updates_order_capacity_and_outbox", "result": "failed"}, {"name": "test_03_audit_and_notifications_after_outbox", "result": "failed"}, {"name": "test_04_idempotent_replay_and_mismatch", "result": "failed"}, {"name": "test_05_stale_version_conflict", "result": "failed"}, {"name": "test_06_reassign_limit", "result": "failed"}, {"name": "test_07_feature_off_does_not_rollback_existing_assignment", "result": "failed"}, {"name": "test_08_two_segment_billing_night_band", "result": "failed"}, {"name": "test_09_outbox_replay_1000_times_exactly_once", "result": "failed"}, {"name": "test_10_concurrent_reassign_single_winner", "result": "failed"}, {"name": "test_11_reassign_cancel_race_no_orphan", "result": "failed"}, {"name": "test_12_reassign_after_pickup_rejected", "result": "failed"}, {"name": "test_13_driver_capacity_and_target_guards", "result": "failed"}, {"name": "test_14_cancel_cleans_up_and_blocks_reassign", "result": "failed"}, {"name": "test_15_v1_assign_still_works", "result": "ok"}, {"name": "test_16_unknown_order_and_reassign_flow_after_cancel_reassign", "result": "failed"}, {"name": "test_17_idempotency_mismatch_for_each_request_field", "result": "failed"}, {"name": "test_18_response_contains_new_segment_and_closed_segments", "result": "failed"}, {"name": "test_19_inactive_driver_rejected", "result": "failed"}, {"name": "test_20_outbox_limit_and_id_order", "result": "failed"}, {"name": "test_21_replay_still_works_after_feature_disabled", "result": "failed"}], "duration_seconds": 1.491}
+Exception in thread Exception in thread Thread-2 (worker):
+Thread-1 (worker):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "<python-home>\Lib\threading.py", line 1045, in _bootstrap_inner
+  File "<python-home>\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+    self.run()
+  File "<python-home>\Lib\threading.py", line 982, in run
+  File "<python-home>\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "<repo>\verifier\test_verifier.py", line 263, in worker
+    self._target(*self._args, **self._kwargs)
+  File "<repo>\verifier\test_verifier.py", line 263, in worker
+    r = reassign.request_reassign(c_holder["conn"], 100, driver_id, 1, "ops", T1, idempotency_key=key)
+    r = reassign.request_reassign(c_holder["conn"], 100, driver_id, 1, "ops", T1, idempotency_key=key)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+  File "<repo>\verifier\harness.py", line 162, in _call
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+Exception in thread Thread-3 (do_reassign):
+Traceback (most recent call last):
+  File "<python-home>\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "<python-home>\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "<repo>\verifier\test_verifier.py", line 317, in do_reassign
+    results["reassign"] = ("ok", reassign.request_reassign(holder["conn"], 100, 2, 1, "ops", T1))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 193, in request_reassign
+    return _call("reassign.request_reassign", conn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\harness.py", line 162, in _call
+    raise NotImplementedError(message)
+NotImplementedError: request_reassign is not implemented in the starter
+

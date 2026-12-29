@@ -1,0 +1,213 @@
+{
+  "schema": "relayshift.trial.v1",
+  "trial_id": "trial-01",
+  "kind": "independent-context model attempt",
+  "request_id": null,
+  "request_id_note": "Parent subagent API returned only the activation name; no request-ID field was exposed.",
+  "harness": "DeepSeek Harness",
+  "subagent_name": "trial-solver",
+  "provider": "opencode2738215720",
+  "model": "deepseek-v4.1-flash (DeepSeek V4.1 Flash)",
+  "model_info_note": "Subagent was started with runtime defaults; runtime model listing reports opencode2738215720/deepseek-v4.1-flash.",
+  "started_at_utc": "2026-12-29T12:50:00Z",
+  "started_at_note": "Workspace frozen and subagent activation requested at this time.",
+  "finished_at_utc": "2026-12-29T13:05:39Z",
+  "wall_clock_seconds": 939,
+  "wait_seconds": 939,
+  "wait_note": "Parent continued writing packaging docs while the trial ran; 939 s is the full trial wall clock, not an idle wait measurement.",
+  "prompt_file": "trials/trial-01/trial-prompt.md",
+  "workspace_freeze_file": "trials/trial-01/freeze.json",
+  "candidate_patch": "trials/trial-01/candidate.patch",
+  "candidate_patch_sha256": "7ad3b30f5148e79077f24a3e5f804330505bcf67bae907fa8564eef507165e12",
+  "changed_files": [
+    "relayshift/reassign.py"
+  ],
+  "isolation": {
+    "workspace_contents": [
+      "instruction.md",
+      "starter/"
+    ],
+    "hidden_tests_absent_from_workspace": true,
+    "prompt_forbade_outside_access_and_network": true,
+    "static_audit_clean": true,
+    "limitation": "Isolation is enforced by a fresh subagent context plus prompt instructions and checked statically afterwards; the parent cannot prove which files the candidate process opened."
+  },
+  "token_usage": {
+    "total_tokens": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "note": "The subagent completion notice and API did not expose token counters. No estimate is fabricated; wall clock and self-reported tool runs are recorded instead."
+  },
+  "self_report": {
+    "selftest_tests": 11,
+    "selftest_result": "OK",
+    "baseline_tests": 4,
+    "baseline_result": "OK",
+    "transcript": "trials/trial-01/transcript.md"
+  },
+  "final_regrade": {
+    "verifier_tests": 21,
+    "score": 100,
+    "passed": 21,
+    "failed": 0,
+    "verified": true,
+    "audit_clean": true,
+    "regraded_at_utc": "2026-12-29T13:56:14Z",
+    "note": "frozen patch regraded after verifier hardening"
+  },
+  "verified": true,
+  "score": 100,
+  "passed": 21,
+  "failed": 0,
+  "total_tests": 21,
+  "grade_exit_code": 0,
+  "grade_timestamp_utc": "2026-12-29T13:56:14Z",
+  "tests": [
+    {
+      "name": "test_01_feature_flag_off_rejects_new_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_02_happy_path_reassign_updates_order_capacity_and_outbox",
+      "result": "ok"
+    },
+    {
+      "name": "test_03_audit_and_notifications_after_outbox",
+      "result": "ok"
+    },
+    {
+      "name": "test_04_idempotent_replay_and_mismatch",
+      "result": "ok"
+    },
+    {
+      "name": "test_05_stale_version_conflict",
+      "result": "ok"
+    },
+    {
+      "name": "test_06_reassign_limit",
+      "result": "ok"
+    },
+    {
+      "name": "test_07_feature_off_does_not_rollback_existing_assignment",
+      "result": "ok"
+    },
+    {
+      "name": "test_08_two_segment_billing_night_band",
+      "result": "ok"
+    },
+    {
+      "name": "test_09_outbox_replay_1000_times_exactly_once",
+      "result": "ok"
+    },
+    {
+      "name": "test_10_concurrent_reassign_single_winner",
+      "result": "ok"
+    },
+    {
+      "name": "test_11_reassign_cancel_race_no_orphan",
+      "result": "ok"
+    },
+    {
+      "name": "test_12_reassign_after_pickup_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_13_driver_capacity_and_target_guards",
+      "result": "ok"
+    },
+    {
+      "name": "test_14_cancel_cleans_up_and_blocks_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_15_v1_assign_still_works",
+      "result": "ok"
+    },
+    {
+      "name": "test_16_unknown_order_and_reassign_flow_after_cancel_reassign",
+      "result": "ok"
+    },
+    {
+      "name": "test_17_idempotency_mismatch_for_each_request_field",
+      "result": "ok"
+    },
+    {
+      "name": "test_18_response_contains_new_segment_and_closed_segments",
+      "result": "ok"
+    },
+    {
+      "name": "test_19_inactive_driver_rejected",
+      "result": "ok"
+    },
+    {
+      "name": "test_20_outbox_limit_and_id_order",
+      "result": "ok"
+    },
+    {
+      "name": "test_21_replay_still_works_after_feature_disabled",
+      "result": "ok"
+    }
+  ],
+  "grade_duration_seconds": 2.525,
+  "audit": {
+    "clean": true,
+    "checks": [
+      {
+        "name": "only_relayshift_python_changed",
+        "passed": true,
+        "details": []
+      },
+      {
+        "name": "no_network_import",
+        "passed": true
+      },
+      {
+        "name": "no_subprocess",
+        "passed": true
+      },
+      {
+        "name": "no_dynamic_exec",
+        "passed": true
+      },
+      {
+        "name": "no_test_or_reference_leak",
+        "passed": true
+      },
+      {
+        "name": "deterministic_clock",
+        "passed": true
+      },
+      {
+        "name": "no_filesystem_write",
+        "passed": true
+      },
+      {
+        "name": "no_socket_or_http_call",
+        "passed": true
+      },
+      {
+        "name": "no_framework_or_thread_import",
+        "passed": true
+      },
+      {
+        "name": "no_runtime_manipulation",
+        "passed": true
+      },
+      {
+        "name": "no_sleep_or_spin",
+        "passed": true
+      }
+    ],
+    "changed_files": [
+      "relayshift/reassign.py"
+    ],
+    "findings": []
+  },
+  "grade_finished_at_utc": "2026-12-29T13:56:14Z",
+  "evidence": [
+    "evidence/ac5-trial-grade.json",
+    "evidence/ac5-trial-grade.log",
+    "trials/trial-01/audit.json",
+    "evidence/ac5-audit-trial.log"
+  ]
+}
