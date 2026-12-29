@@ -50,6 +50,6 @@
 - 入队 `rq-my8srufg-0okxzi`：14:24:27Z；实际处理 14:32:16Z–14:32:49Z，push 方式 push，main 提交 f3ca1eb。
 - 首次队列请求 `rq-my8sf6oq-i6tmti` 因 worker 启动目录与相对 source 不一致失败（未建仓）；后续 worker 以正确工作根 `Clawhunt` 运行。
 - 发现在 Windows `core.autocrlf=true` 下匿名 clone 会转为 CRLF 导致 provenance 哈希不匹配；新增 `.gitattributes` 固定 LF，清单更新为 52 个文件。
-- 补推 `rq-my8tdz06-4jl5m1`：14:41:39Z 入队，14:47:32Z–14:49:23Z 处理，REST 兜底推送，main 终态提交 `b63845bb423d128d10590c2364d9ee4abfe294c7`。
+- 补推 `rq-my8tdz06-4jl5m1`：14:41:39Z 入队，14:47:32Z–14:49:23Z 处理，REST 兜底推送，main 终态提交 `b63845b`。
 - 14:50Z–14:52Z 新鲜匿名 clone 复核：90 个文件、LF 检出、provenance 52/52；quick/solution/alternate/trial/mutate/audit-selftest/anti-tamper 全部 exit 0，empty 按预期 exit 1；7 个 GitHub URL HEAD 200。
-\n## 运行记录同步补推（UTC）\n\n- 14:57:34Z 入队 rq-my8tyflp-g44i1k（相对 source）；活动 worker 工作目录不是 Clawhunt 根，source_dir 不存在而失败、未推送。\n- 14:58:16Z 以绝对 source 重新入队 rq-my8tzbww-kt3vvu；14:58:55Z–15:00:49Z 处理完成，REST 兜底，main 提交 8949f6edff3676043ab4c3502d3141d60f924b94，anon_ok=true。\n- 该提交只同步 runs/ 日志；代码/文档/证据内容树为 b63845bb。仓库最终 main 以 git rev-parse HEAD 为准。\n
+\n## 运行记录同步补推（UTC）\n\n- 14:57:34Z 入队 rq-my8tyflp-g44i1k（相对 source）；活动 worker 工作目录不是 Clawhunt 根，source_dir 不存在而失败、未推送。\n- 14:58:16Z 以绝对 source 重新入队 rq-my8tzbww-kt3vvu；14:58:55Z–15:00:49Z 处理完成，REST 兜底，main 提交 8949f6e，anon_ok=true。\n- 该提交只同步 runs/ 日志；代码/文档/证据内容树为 b63845bb。仓库最终 main 以 git rev-parse HEAD 为准。\n

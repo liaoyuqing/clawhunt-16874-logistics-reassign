@@ -209,14 +209,14 @@
       {
         "id": "rq-my8srufg-0okxzi",
         "status": "done",
-        "commit_sha": "f3ca1eb4c72a9603a7128671d58f09a333a2154f",
+        "commit_sha": "f3ca1eb",
         "push_method": "push",
         "anon_ok": true
       },
       {
         "id": "rq-my8tdz06-4jl5m1",
         "status": "done",
-        "commit_sha": "b63845bb423d128d10590c2364d9ee4abfe294c7",
+        "commit_sha": "b63845b",
         "push_method": "rest",
         "anon_ok": true
       },
@@ -228,7 +228,7 @@
       {
         "id": "rq-my8tzbww-kt3vvu",
         "status": "done",
-        "commit_sha": "8949f6edff3676043ab4c3502d3141d60f924b94",
+        "commit_sha": "8949f6e",
         "push_method": "rest",
         "anon_ok": true,
         "note": "synced runs logs; later metadata-only commits may follow"
@@ -245,8 +245,8 @@
       "anti_tamper": 0,
       "provenance": 0
     },
-    "content_commit": "b63845bb423d128d10590c2364d9ee4abfe294c7",
-    "note": "Code/docs/tests/.gitattributes content tree is commit b63845bb423d128d10590c2364d9ee4abfe294c7. Runs logs were synced afterwards in metadata-only commits; the authoritative main tip is git rev-parse HEAD (and ls-remote main)."
+    "content_commit": "b63845b",
+    "note": "Code/docs/tests/.gitattributes content tree is commit b63845b. Runs logs were synced afterwards in metadata-only commits; the authoritative main tip is git rev-parse HEAD (and ls-remote main)."
   },
   "delivery_lint": {
     "exit_code": 0,
