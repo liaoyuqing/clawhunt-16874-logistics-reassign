@@ -1,6 +1,6 @@
 {
   "schema": "relayshift.runs.v1",
-  "generated_at_utc": "2026-12-29T15:00:00Z",
+  "generated_at_utc": "2026-12-29T15:03:00Z",
   "session": {
     "agent": "package-builder",
     "started_at_utc": "2026-12-29T12:41:08Z",
@@ -197,7 +197,6 @@
   },
   "repository": {
     "url": "https://github.com/liaoyuqing/clawhunt-16874-logistics-reassign",
-    "final_main_commit": "b63845bb423d128d10590c2364d9ee4abfe294c7",
     "tree_files": 90,
     "anonymous_clone": true,
     "push_method": "rest",
@@ -220,6 +219,19 @@
         "commit_sha": "b63845bb423d128d10590c2364d9ee4abfe294c7",
         "push_method": "rest",
         "anon_ok": true
+      },
+      {
+        "id": "rq-my8tyflp-g44i1k",
+        "status": "failed",
+        "reason": "worker cwd mismatch for relative source_dir; no push"
+      },
+      {
+        "id": "rq-my8tzbww-kt3vvu",
+        "status": "done",
+        "commit_sha": "8949f6edff3676043ab4c3502d3141d60f924b94",
+        "push_method": "rest",
+        "anon_ok": true,
+        "note": "synced runs logs; later metadata-only commits may follow"
       }
     ],
     "clean_clone_checks": {
@@ -232,7 +244,9 @@
       "audit_selftest": 0,
       "anti_tamper": 0,
       "provenance": 0
-    }
+    },
+    "content_commit": "b63845bb423d128d10590c2364d9ee4abfe294c7",
+    "note": "Code/docs/tests/.gitattributes content tree is commit b63845bb423d128d10590c2364d9ee4abfe294c7. Runs logs were synced afterwards in metadata-only commits; the authoritative main tip is git rev-parse HEAD (and ls-remote main)."
   },
   "delivery_lint": {
     "exit_code": 0,
@@ -241,4 +255,4 @@
     "assets": 1,
     "evidence": "delivery-lint.log"
   }
-}
+}\n
