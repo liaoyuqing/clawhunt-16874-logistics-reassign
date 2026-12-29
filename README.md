@@ -102,6 +102,7 @@ docker run --rm relayshift-task:1.0.0 sh -c "python tools/grade.py --quick && py
 - `runs/build-log.jsonl`：构建与验证事件的真实 UTC 时间戳、墙钟与等待时长。
 - `runs/summary.json`：时间、工具调用与 token 记录；token 计数在运行时未暴露，如实记为 null，不估算。
 - 日志与试做提示中的本机绝对路径、内部代理名已脱敏为 `<repo>`、`<tmp-workspace>`、`<trial-workspace>`、`package-builder` 等标签；测试输出、退出码与判分结果未改动。
+- `.gitattributes` 将文本文件固定为 LF：即使 Windows 的 `core.autocrlf=true`，匿名 clone 后 `verify_provenance.py` 的哈希仍一致。
 - 本任务包在一次连续工作会话内完成并验证；里程碑文档记录的是工程依赖与最终验证时间，不虚构六个串行开发阶段。
 
 ## 模型试做与反作弊审计

@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parent.parent
 START = "<!-- MANIFEST-START -->"
 END = "<!-- MANIFEST-END -->"
 ROOTS = [
-    "README.md", "instruction.md", "task.toml", "Dockerfile", "LICENSE",
+    "README.md", "instruction.md", "task.toml", "Dockerfile", "LICENSE", ".gitattributes",
     "milestones.json", "milestones.md", "rubric.json",
     "starter", "solution", "verifier", "tools", "variants", "mutants", "trials",
 ]
