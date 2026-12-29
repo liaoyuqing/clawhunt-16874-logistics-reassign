@@ -44,3 +44,11 @@
 - 加固后重跑时间（UTC，约 13:56Z）：参考解 21/21（测试 2.411 秒，总 4 秒级）；替代解 21/21（测试 2.698 秒）；trial-01 重判 21/21（测试 2.326 秒）；空提交 1/21、score 0；变异 8/8 killed。
 - 来源清单最终校验：51 个文件全部匹配（`evidence/ac6-provenance.json`）。
 - 模型试做原始 16 项判分记录保留在 transcript 历史段落（试做冻结时 verifier 为 16 项）；最终重判结果见 `trials/trial-01/report.json` 的 21 项结果。
+
+## 建仓与最终匿名复核（UTC）
+
+- 入队 `rq-my8srufg-0okxzi`：14:24:27Z；实际处理 14:32:16Z–14:32:49Z，push 方式 push，main 提交 f3ca1eb。
+- 首次队列请求 `rq-my8sf6oq-i6tmti` 因 worker 启动目录与相对 source 不一致失败（未建仓）；后续 worker 以正确工作根 `Clawhunt` 运行。
+- 发现在 Windows `core.autocrlf=true` 下匿名 clone 会转为 CRLF 导致 provenance 哈希不匹配；新增 `.gitattributes` 固定 LF，清单更新为 52 个文件。
+- 补推 `rq-my8tdz06-4jl5m1`：14:41:39Z 入队，14:47:32Z–14:49:23Z 处理，REST 兜底推送，main 终态提交 `b63845bb423d128d10590c2364d9ee4abfe294c7`。
+- 14:50Z–14:52Z 新鲜匿名 clone 复核：90 个文件、LF 检出、provenance 52/52；quick/solution/alternate/trial/mutate/audit-selftest/anti-tamper 全部 exit 0，empty 按预期 exit 1；7 个 GitHub URL HEAD 200。

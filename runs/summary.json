@@ -1,6 +1,6 @@
 {
   "schema": "relayshift.runs.v1",
-  "generated_at_utc": "2026-12-29T14:00:00Z",
+  "generated_at_utc": "2026-12-29T15:00:00Z",
   "session": {
     "agent": "package-builder",
     "started_at_utc": "2026-12-29T12:41:08Z",
@@ -146,7 +146,8 @@
       "provenance": 0,
       "gen_data": 0
     },
-    "container_evidence": "evidence/ac1-docker-run.log"
+    "container_evidence": "evidence/ac1-docker-run.log",
+    "final_manifest_checked": 52
   },
   "token_usage_builder": {
     "total": null,
@@ -158,7 +159,7 @@
   },
   "provenance": {
     "verify_exit_code": 0,
-    "checked_files": 51,
+    "checked_files": 52,
     "missing": 0,
     "mismatches": 0,
     "unlisted": 0,
@@ -193,5 +194,51 @@
     "high_severity_finding": "same-process verifier could be bypassed by candidate patching unittest",
     "resolved": true,
     "resolution": "parent-owned assertions + candidate worker processes + mandatory audit gate; regression evidence in evidence/ac5-tamper-regression.json"
+  },
+  "repository": {
+    "url": "https://github.com/liaoyuqing/clawhunt-16874-logistics-reassign",
+    "final_main_commit": "b63845bb423d128d10590c2364d9ee4abfe294c7",
+    "tree_files": 90,
+    "anonymous_clone": true,
+    "push_method": "rest",
+    "receipts": [
+      {
+        "id": "rq-my8sf6oq-i6tmti",
+        "status": "failed",
+        "reason": "worker cwd mismatch for relative source_dir; no repo created"
+      },
+      {
+        "id": "rq-my8srufg-0okxzi",
+        "status": "done",
+        "commit_sha": "f3ca1eb4c72a9603a7128671d58f09a333a2154f",
+        "push_method": "push",
+        "anon_ok": true
+      },
+      {
+        "id": "rq-my8tdz06-4jl5m1",
+        "status": "done",
+        "commit_sha": "b63845bb423d128d10590c2364d9ee4abfe294c7",
+        "push_method": "rest",
+        "anon_ok": true
+      }
+    ],
+    "clean_clone_checks": {
+      "quick": 0,
+      "solution": 0,
+      "empty": 1,
+      "alternate": 0,
+      "trial": 0,
+      "mutate": 0,
+      "audit_selftest": 0,
+      "anti_tamper": 0,
+      "provenance": 0
+    }
+  },
+  "delivery_lint": {
+    "exit_code": 0,
+    "chars": 7299,
+    "risks": 0,
+    "assets": 1,
+    "evidence": "delivery-lint.log"
   }
 }
